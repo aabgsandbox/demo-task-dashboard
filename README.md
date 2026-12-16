@@ -4,6 +4,10 @@ A task management application that allows users to create, organize, and filter 
 
 > **Note:** This application is intended for demonstration purposes only and is not meant for production use.
 
+**Live site:** https://aabgsandbox.github.io/demo-task-dashboard/ (deployed from `main`)
+
+Every pull request from a branch in this repo gets its own preview at `https://aabgsandbox.github.io/demo-task-dashboard/pr-preview/pr-<number>/`; the link is commented on the PR and removed when the PR closes.
+
 ## Features
 
 - **Task Management**: Create, complete, and delete tasks
@@ -32,8 +36,8 @@ A task management application that allows users to create, organize, and filter 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/task-dashboard.git
-   cd task-dashboard
+   git clone https://github.com/aabgsandbox/demo-task-dashboard.git
+   cd demo-task-dashboard
    ```
 
 2. Install dependencies:
@@ -69,7 +73,7 @@ The application supports pre-populating the app with sample data through an opti
   - `npm run start:hydrated` - Development with sample data
   - `npm run build:hydrated` - Production build with sample data
   - `npm run build:clean` - Production build without sample data
-- GitHub Actions deployment automatically enables hydration for the production build
+- GitHub Actions deployment (`.github/workflows/pages.yml`) enables hydration for the live site and PR previews
 
 ## Architecture
 
