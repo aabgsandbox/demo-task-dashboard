@@ -1,0 +1,63 @@
+name: Pages (main site + PR previews)
+
+# main     -> https://aabgsandbox.github.io/demo-task-dashboard/
+# each PR  -> https://aabgsandbox.github.io/demo-task-dashboard/pr-preview/pr-<number>/ (link commented on the PR, removed when it closes)
+# GitHub Pages source: "Deploy from a branch", gh-pages / (root).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write        # push the built site to gh-pages
+  pull-requests: write   # comment the preview link
+
+# Every deploy pushes to gh-pages, so run them one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_ENABLE_DATA_HYDRATION: 'true'
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          clean-exclude: pr-preview
+
+  preview:
+    # Branches in this repo only (the Coding agent's draft PRs); PRs from forks get no write token.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+        if: github.event.action != 'closed'
+      - run: npm run build
+        if: github.event.action != 'closed'
+        env:
+          VITE_ENABLE_DATA_HYDRATION: 'true'
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
