@@ -9,6 +9,7 @@ function GlobalTaskForm({ onCancel }) {
   const { tags, addTag } = useTagContext();
   
   const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
   const [newTagInput, setNewTagInput] = useState('');
   const inputRef = useRef(null);
@@ -26,17 +27,19 @@ function GlobalTaskForm({ onCancel }) {
     
     // Add current tag input if it exists and not already added
     const finalTagInput = newTagInput.trim();
+    const trimmedDescription = description.trim() || undefined;
     if (finalTagInput && !selectedTags.includes(finalTagInput)) {
       // Add to global tags list if it's a new tag
       if (!tags.includes(finalTagInput)) {
         addTag(finalTagInput);
       }
-      addTask({ title, description: "", isCompleted: false, tags: [...selectedTags, finalTagInput] });
+      addTask({ title, ...(trimmedDescription !== undefined && { description: trimmedDescription }), isCompleted: false, tags: [...selectedTags, finalTagInput] });
     } else {
-      addTask({ title, description: "", isCompleted: false, tags: selectedTags });
+      addTask({ title, ...(trimmedDescription !== undefined && { description: trimmedDescription }), isCompleted: false, tags: selectedTags });
     }
     
     setTitle('');
+    setDescription('');
     setSelectedTags([]);
     setNewTagInput('');
     onCancel();
@@ -110,6 +113,26 @@ function GlobalTaskForm({ onCancel }) {
         </div>
       </div>
       
+      {/* Description textarea */}
+      <div className="mb-4">
+        <label
+          htmlFor="task-description"
+          className="block text-sm font-medium text-neutral-600 mb-1"
+        >
+          Description
+          <span className="ml-1 text-xs font-normal text-neutral-400">(optional)</span>
+        </label>
+        <textarea
+          id="task-description"
+          placeholder="Add more detail about this task…"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          rows={3}
+          className="w-full py-2 px-4 text-sm text-neutral-800 rounded-lg border border-neutral-200 focus:border-primary-400 focus:ring-1 focus:ring-primary-200 outline-hidden transition-all resize-none"
+          data-testid="task-description-input"
+        />
+      </div>
+
       {/* Tag input field */}
       <div className="mb-3">
         <div className="relative">

@@ -80,4 +80,22 @@ describe('TaskItem Component', () => {
     expect(screen.getByText('Test Task')).toBeInTheDocument();
     expect(screen.queryByTestId(`task-tags-${taskWithoutTags.id}`)).not.toBeInTheDocument();
   });
+
+  // S3-12: description rendering acceptance criteria
+  test('(AC-6c) renders description below title when task.description is present', () => {
+    const taskWithDescription = { ...mockTask, title: 'Task With Desc', description: 'Some detail here' };
+    render(<TaskItem task={taskWithDescription} />);
+
+    const descEl = screen.getByTestId(`task-description-${taskWithDescription.id}`);
+    expect(descEl).toBeInTheDocument();
+    expect(descEl).toHaveTextContent('Some detail here');
+  });
+
+  test('(AC-6d) does not render description element when task.description is absent', () => {
+    const taskWithoutDescription = { ...mockTask, title: 'No Desc Task' };
+    // description property intentionally omitted
+    render(<TaskItem task={taskWithoutDescription} />);
+
+    expect(screen.queryByTestId(`task-description-${taskWithoutDescription.id}`)).not.toBeInTheDocument();
+  });
 });
