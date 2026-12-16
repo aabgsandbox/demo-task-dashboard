@@ -137,7 +137,6 @@ describe('GlobalTaskForm Component', () => {
     
     expect(mockAddTask).toHaveBeenCalledWith({
       title: 'Submit Test Task',
-      description: "",
       isCompleted: false,
       tags: ['test-tag']
     });
@@ -163,5 +162,49 @@ describe('GlobalTaskForm Component', () => {
     fireEvent.change(taskInput, { target: { value: 'Some task' } });
     
     expect(submitButton).not.toBeDisabled();
+  });
+
+  // S3-12: description field acceptance criteria
+  test('renders the description textarea', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    expect(screen.getByTestId('task-description-input')).toBeInTheDocument();
+    expect(screen.getByLabelText(/description/i)).toBeInTheDocument();
+  });
+
+  test('(AC-6a) submits without description — description is omitted from payload', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    fireEvent.change(screen.getByTestId('task-input'), { target: { value: 'Title Only Task' } });
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledTimes(1);
+    const payload = mockAddTask.mock.calls[0][0];
+    expect(payload.title).toBe('Title Only Task');
+    expect(payload).not.toHaveProperty('description');
+  });
+
+  test('(AC-6b) submits with description — trimmed description is included in payload', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    fireEvent.change(screen.getByTestId('task-input'), { target: { value: 'Task With Desc' } });
+    fireEvent.change(screen.getByTestId('task-description-input'), { target: { value: '  Some detail  ' } });
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledTimes(1);
+    const payload = mockAddTask.mock.calls[0][0];
+    expect(payload.title).toBe('Task With Desc');
+    expect(payload.description).toBe('Some detail');
+  });
+
+  test('(AC-6b-blank) whitespace-only description is omitted from payload', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    fireEvent.change(screen.getByTestId('task-input'), { target: { value: 'Whitespace Desc Task' } });
+    fireEvent.change(screen.getByTestId('task-description-input'), { target: { value: '   ' } });
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledTimes(1);
+    const payload = mockAddTask.mock.calls[0][0];
+    expect(payload).not.toHaveProperty('description');
   });
 });
