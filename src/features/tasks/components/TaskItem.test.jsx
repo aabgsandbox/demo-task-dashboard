@@ -80,4 +80,44 @@ describe('TaskItem Component', () => {
     expect(screen.getByText('Test Task')).toBeInTheDocument();
     expect(screen.queryByTestId(`task-tags-${taskWithoutTags.id}`)).not.toBeInTheDocument();
   });
+
+  // --- S3-12: task_description acceptance criteria tests ---
+
+  test('AC-5c: task card renders description when task.description is present and non-empty', () => {
+    const taskWithDescription = {
+      ...mockTask,
+      id: 10,
+      title: 'Task With Desc',
+      description: 'Some helpful detail.',
+    };
+    render(<TaskItem task={taskWithDescription} />);
+
+    const descEl = screen.getByTestId('task-description-10');
+    expect(descEl).toBeInTheDocument();
+    expect(descEl).toHaveTextContent('Some helpful detail.');
+  });
+
+  test('AC-5d: task card does not render description element when task.description is absent', () => {
+    const taskWithoutDescription = {
+      ...mockTask,
+      id: 11,
+      title: 'Task No Desc',
+      // description intentionally omitted
+    };
+    render(<TaskItem task={taskWithoutDescription} />);
+
+    expect(screen.queryByTestId('task-description-11')).not.toBeInTheDocument();
+  });
+
+  test('AC-5d: task card does not render description element when task.description is empty string', () => {
+    const taskWithEmptyDescription = {
+      ...mockTask,
+      id: 12,
+      title: 'Task Empty Desc',
+      description: '',
+    };
+    render(<TaskItem task={taskWithEmptyDescription} />);
+
+    expect(screen.queryByTestId('task-description-12')).not.toBeInTheDocument();
+  });
 });

@@ -9,6 +9,7 @@ function GlobalTaskForm({ onCancel }) {
   const { tags, addTag } = useTagContext();
   
   const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
   const [newTagInput, setNewTagInput] = useState('');
   const inputRef = useRef(null);
@@ -31,12 +32,13 @@ function GlobalTaskForm({ onCancel }) {
       if (!tags.includes(finalTagInput)) {
         addTag(finalTagInput);
       }
-      addTask({ title, description: "", isCompleted: false, tags: [...selectedTags, finalTagInput] });
+      addTask({ title, description: description.trim(), isCompleted: false, tags: [...selectedTags, finalTagInput] });
     } else {
-      addTask({ title, description: "", isCompleted: false, tags: selectedTags });
+      addTask({ title, description: description.trim(), isCompleted: false, tags: selectedTags });
     }
     
     setTitle('');
+    setDescription('');
     setSelectedTags([]);
     setNewTagInput('');
     onCancel();
@@ -73,6 +75,17 @@ function GlobalTaskForm({ onCancel }) {
 
   return (
     <form className="global-task-form mb-6" onSubmit={handleSubmit} data-testid="global-task-form">
+      <div className="mb-3">
+        <textarea
+          placeholder="Description (optional)"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          rows={2}
+          className="w-full py-2 px-4 text-sm text-neutral-800 rounded-lg border border-neutral-200 focus:border-primary-400 focus:ring-1 focus:ring-primary-200 outline-hidden transition-all resize-none"
+          autoComplete="off"
+          data-testid="task-description-input"
+        />
+      </div>
       <div className="relative mb-4">
         <input
           ref={inputRef}

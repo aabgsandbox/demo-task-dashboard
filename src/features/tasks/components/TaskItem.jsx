@@ -55,6 +55,16 @@ function TaskItem({ task }) {
         </motion.button>
       </div>
       
+      {/* Display description if present */}
+      {task.description && task.description.trim() !== '' && (
+        <p
+          className="mt-1 ml-10 text-sm text-neutral-500"
+          data-testid={`task-description-${task.id}`}
+        >
+          {task.description}
+        </p>
+      )}
+
       {/* Display tags if they exist */}
       {task.tags && task.tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1" data-testid={`task-tags-${task.id}`}>
