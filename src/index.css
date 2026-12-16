@@ -97,6 +97,63 @@
   }
 }
 
+/* ─── Theme CSS custom properties ─────────────────────────────────────────── */
+/* Light theme (default) */
+:root,
+[data-theme="light"] {
+  --dt-bg-page:        #f8fafc;
+  --dt-bg-surface:     #ffffff;
+  --dt-bg-surface-alt: #f4f4f5;
+  --dt-text-primary:   #27272a;
+  --dt-text-secondary: #52525b;
+  --dt-text-muted:     #71717a;
+  --dt-border:         #e4e4e7;
+  --dt-shadow:         0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2px rgba(0,0,0,0.04);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --dt-bg-page:        #09090b;
+  --dt-bg-surface:     #18181b;
+  --dt-bg-surface-alt: #27272a;
+  --dt-text-primary:   #fafafa;
+  --dt-text-secondary: #d4d4d8;
+  --dt-text-muted:     #a1a1aa;
+  --dt-border:         #3f3f46;
+  --dt-shadow:         0 2px 15px -3px rgba(0,0,0,0.40), 0 10px 20px -2px rgba(0,0,0,0.30);
+}
+
+/* Apply theme tokens to structural elements */
+[data-theme="dark"] body,
+body {
+  background-color: var(--dt-bg-page);
+  color: var(--dt-text-primary);
+}
+
+[data-theme="dark"] .App {
+  background: linear-gradient(to bottom right, #18181b, #09090b);
+}
+
+[data-theme="dark"] [data-testid="app-header"],
+[data-theme="dark"] .task-list-container {
+  background-color: var(--dt-bg-surface);
+  border-color: var(--dt-border);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2 {
+  color: var(--dt-text-primary);
+}
+
+[data-theme="dark"] .list-header {
+  border-color: var(--dt-border);
+}
+
+[data-theme="dark"] .list-actions {
+  border-color: var(--dt-border);
+}
+
+/* ─── Base body styles ─────────────────────────────────────────────────────── */
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -104,8 +161,9 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f8fafc;
-  color: #334155;
+  background-color: var(--dt-bg-page, #f8fafc);
+  color: var(--dt-text-primary, #334155);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 code {
