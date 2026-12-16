@@ -144,6 +144,52 @@ describe('GlobalTaskForm Component', () => {
     expect(mockOnCancel).toHaveBeenCalled();
   });
 
+  // --- S3-12: task_description acceptance criteria tests ---
+
+  test('AC-5a: submitting with title only (no description) succeeds and saves empty description', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    const taskInput = screen.getByTestId('task-input');
+    fireEvent.change(taskInput, { target: { value: 'Title Only Task' } });
+
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Title Only Task',
+        description: '',
+        isCompleted: false,
+      })
+    );
+    expect(mockOnCancel).toHaveBeenCalled();
+  });
+
+  test('AC-5b: submitting with title and description saves both fields', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    const taskInput = screen.getByTestId('task-input');
+    fireEvent.change(taskInput, { target: { value: 'Task With Description' } });
+
+    const descInput = screen.getByTestId('task-description-input');
+    fireEvent.change(descInput, { target: { value: 'This is the description.' } });
+
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Task With Description',
+        description: 'This is the description.',
+        isCompleted: false,
+      })
+    );
+    expect(mockOnCancel).toHaveBeenCalled();
+  });
+
+  test('AC-5a/form: description textarea is rendered in the form', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    expect(screen.getByTestId('task-description-input')).toBeInTheDocument();
+  });
+
   test('cancels the form when cancel button is clicked', () => {
     render(<GlobalTaskForm onCancel={mockOnCancel} />);
     
