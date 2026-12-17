@@ -80,4 +80,34 @@ describe('TaskItem Component', () => {
     expect(screen.getByText('Test Task')).toBeInTheDocument();
     expect(screen.queryByTestId(`task-tags-${taskWithoutTags.id}`)).not.toBeInTheDocument();
   });
+
+  // ── Due date: new acceptance-criteria tests ──────────────────────────────
+
+  test('renders due date element when task.dueDate is set', () => {
+    const taskWithDueDate = { ...mockTask, dueDate: '2025-12-31' };
+    render(<TaskItem task={taskWithDueDate} />);
+
+    const dueDateEl = screen.getByTestId(`task-due-date-${taskWithDueDate.id}`);
+    expect(dueDateEl).toBeInTheDocument();
+    expect(dueDateEl).toHaveTextContent('Due:');
+    expect(dueDateEl).toHaveTextContent('2025-12-31');
+  });
+
+  test('does not render due date element when task.dueDate is absent', () => {
+    const taskWithoutDueDate = { ...mockTask, dueDate: undefined };
+    render(<TaskItem task={taskWithoutDueDate} />);
+
+    expect(
+      screen.queryByTestId(`task-due-date-${taskWithoutDueDate.id}`)
+    ).not.toBeInTheDocument();
+  });
+
+  test('does not render due date element when task.dueDate is null', () => {
+    const taskWithNullDueDate = { ...mockTask, dueDate: null };
+    render(<TaskItem task={taskWithNullDueDate} />);
+
+    expect(
+      screen.queryByTestId(`task-due-date-${taskWithNullDueDate.id}`)
+    ).not.toBeInTheDocument();
+  });
 });
