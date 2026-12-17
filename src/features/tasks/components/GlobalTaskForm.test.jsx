@@ -164,4 +164,41 @@ describe('GlobalTaskForm Component', () => {
     
     expect(submitButton).not.toBeDisabled();
   });
+
+  // ── Priority select tests ────────────────────────────────────────────────
+  test('renders the priority select with no required attribute', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    const select = screen.getByTestId('priority-select');
+    expect(select).toBeInTheDocument();
+    expect(select).not.toHaveAttribute('required');
+  });
+
+  test('priority select defaults to blank (no pre-selected value)', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    const select = screen.getByTestId('priority-select');
+    expect(select.value).toBe('');
+  });
+
+  test('submitting without selecting a priority does not cause a validation error and calls addTask', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    const taskInput = screen.getByTestId('task-input');
+    fireEvent.change(taskInput, { target: { value: 'No-priority task' } });
+    fireEvent.click(screen.getByTestId('submit-button'));
+    expect(mockAddTask).toHaveBeenCalledTimes(1);
+    // priority key should be absent (not passed) when blank
+    const callArg = mockAddTask.mock.calls[0][0];
+    expect(callArg).not.toHaveProperty('priority');
+    expect(mockOnCancel).toHaveBeenCalled();
+  });
+
+  test('submitting with priority=High passes priority to addTask', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    const taskInput = screen.getByTestId('task-input');
+    fireEvent.change(taskInput, { target: { value: 'High-priority task' } });
+    const select = screen.getByTestId('priority-select');
+    fireEvent.change(select, { target: { value: 'High' } });
+    fireEvent.click(screen.getByTestId('submit-button'));
+    const callArg = mockAddTask.mock.calls[0][0];
+    expect(callArg.priority).toBe('High');
+  });
 });

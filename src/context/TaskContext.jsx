@@ -1,6 +1,9 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { DataHydrationService } from '../common/utils/DataHydrationService';
 
+// Valid priority values for the task_priority feature
+export const VALID_PRIORITIES = ['Low', 'Medium', 'High'];
+
 // Create the task context
 const TaskContext = createContext();
 
@@ -29,7 +32,12 @@ export const TaskProvider = ({ children }) => {
 
   const addTask = (task) => {
     const id = Math.floor(Math.random() * 10000) + 1;
-    const newTask = { id, ...task };
+    // Validate priority: if supplied it must be a recognised value; otherwise strip it
+    const priority =
+      task.priority && VALID_PRIORITIES.includes(task.priority)
+        ? task.priority
+        : undefined;
+    const newTask = { id, ...task, priority };
     setTasks([...tasks, newTask]);
     return newTask;
   };

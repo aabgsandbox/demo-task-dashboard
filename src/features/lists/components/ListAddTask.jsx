@@ -6,6 +6,7 @@ import { useTaskContext } from '../../../context/TaskContext';
 function ListAddTask({ onCancel, listFilters }) {
   const { addTask } = useTaskContext();
   const [text, setText] = useState('');
+  const [priority, setPriority] = useState('');
   const inputRef = useRef(null);
 
   // Extract tag filters from the list's filters
@@ -29,13 +30,15 @@ function ListAddTask({ onCancel, listFilters }) {
     // Pre-populate with the list's tag filters
     const tagFilters = getTagFilters();
     
-    addTask({ 
-      text, 
-      isCompleted: false, 
-      tags: tagFilters
+    addTask({
+      text,
+      isCompleted: false,
+      tags: tagFilters,
+      ...(priority ? { priority } : {})
     });
     
     setText('');
+    setPriority('');
     onCancel();
   };
 
@@ -78,6 +81,23 @@ function ListAddTask({ onCancel, listFilters }) {
         </div>
       </div>
       
+      {/* Priority select — task_priority feature flag */}
+      {typeof window !== 'undefined' && window.FEATURE_FLAGS?.task_priority !== false && (
+        <div className="mt-2">
+          <select
+            value={priority}
+            onChange={(e) => setPriority(e.target.value)}
+            className="w-full py-1.5 px-3 text-sm text-neutral-800 rounded-lg border border-neutral-200 focus:border-primary-400 focus:ring-1 focus:ring-primary-200 outline-hidden transition-all"
+            data-testid="list-priority-select"
+          >
+            <option value="">Priority (optional)</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+      )}
+
       {/* Show tags that will be automatically applied */}
       {getTagFilters().length > 0 && (
         <div className="mt-2 mb-1 px-1" data-testid="auto-applied-tags">

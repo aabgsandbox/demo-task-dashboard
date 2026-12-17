@@ -80,4 +80,27 @@ describe('TaskItem Component', () => {
     expect(screen.getByText('Test Task')).toBeInTheDocument();
     expect(screen.queryByTestId(`task-tags-${taskWithoutTags.id}`)).not.toBeInTheDocument();
   });
+
+  // ── Priority label tests ────────────────────────────────────────────────
+  test('renders priority label when priority is set', () => {
+    const taskWithPriority = { ...mockTask, priority: 'Medium' };
+    render(<TaskItem task={taskWithPriority} />);
+    expect(screen.getByTestId(`task-priority-${mockTask.id}`)).toBeInTheDocument();
+    expect(document.querySelector('.priority-label').textContent).toBe('Medium');
+  });
+
+  test('renders no priority label when priority is unset', () => {
+    render(<TaskItem task={mockTask} />); // mockTask has no priority
+    expect(screen.queryByTestId(`task-priority-${mockTask.id}`)).not.toBeInTheDocument();
+    expect(document.querySelector('.priority-label')).toBeNull();
+  });
+
+  test('existing toggle and delete behaviour unchanged when priority is set', () => {
+    const taskWithPriority = { ...mockTask, priority: 'Low' };
+    render(<TaskItem task={taskWithPriority} />);
+    fireEvent.click(screen.getByTestId(`task-checkbox-${mockTask.id}`));
+    expect(mockToggleTask).toHaveBeenCalledWith(mockTask.id);
+    fireEvent.click(screen.getByTestId(`delete-task-${mockTask.id}`));
+    expect(mockDeleteTask).toHaveBeenCalledWith(mockTask.id);
+  });
 });

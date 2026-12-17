@@ -55,6 +55,15 @@ function TaskItem({ task }) {
         </motion.button>
       </div>
       
+      {/* Priority label — only rendered when priority is set (task_priority feature flag) */}
+      {task.priority && (
+        <div className="mt-2" data-testid={`task-priority-${task.id}`}>
+          <span className="priority-label inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+            {task.priority}
+          </span>
+        </div>
+      )}
+
       {/* Display tags if they exist */}
       {task.tags && task.tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1" data-testid={`task-tags-${task.id}`}>
