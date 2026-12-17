@@ -55,6 +55,14 @@ function TaskItem({ task }) {
         </motion.button>
       </div>
       
+      {/* Display due date when set */}
+      {task.dueDate && (
+        <div className="mt-2 flex items-center gap-1 text-xs text-neutral-500" data-testid={`task-due-date-${task.id}`}>
+          <span className="font-medium text-neutral-600">Due:</span>
+          <span>{task.dueDate}</span>
+        </div>
+      )}
+
       {/* Display tags if they exist */}
       {task.tags && task.tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1" data-testid={`task-tags-${task.id}`}>
