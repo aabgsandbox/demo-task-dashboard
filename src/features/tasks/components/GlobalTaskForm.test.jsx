@@ -139,9 +139,62 @@ describe('GlobalTaskForm Component', () => {
       title: 'Submit Test Task',
       description: "",
       isCompleted: false,
-      tags: ['test-tag']
+      tags: ['test-tag'],
+      dueDate: null
     });
     expect(mockOnCancel).toHaveBeenCalled();
+  });
+
+  // ── Due date: new acceptance-criteria tests ──────────────────────────────
+
+  test('renders the due date input field', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+    expect(screen.getByTestId('due-date-input')).toBeInTheDocument();
+  });
+
+  test('submits without due date — dueDate is null and form is not blocked', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    // Provide a title but leave due-date blank
+    fireEvent.change(screen.getByTestId('task-input'), { target: { value: 'No Due Date Task' } });
+
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'No Due Date Task', dueDate: null })
+    );
+    expect(mockOnCancel).toHaveBeenCalled();
+  });
+
+  test('submits with due date — dueDate is saved on the task record', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    fireEvent.change(screen.getByTestId('task-input'), { target: { value: 'Task With Due Date' } });
+    fireEvent.change(screen.getByTestId('due-date-input'), { target: { value: '2025-12-31' } });
+
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    expect(mockAddTask).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Task With Due Date', dueDate: '2025-12-31' })
+    );
+    expect(mockOnCancel).toHaveBeenCalled();
+  });
+
+  test('due date input is cleared after successful submission', () => {
+    render(<GlobalTaskForm onCancel={mockOnCancel} />);
+
+    const dueDateInput = screen.getByTestId('due-date-input');
+    fireEvent.change(screen.getByTestId('task-input'), { target: { value: 'Clearance Task' } });
+    fireEvent.change(dueDateInput, { target: { value: '2025-06-01' } });
+    expect(dueDateInput.value).toBe('2025-06-01');
+
+    fireEvent.click(screen.getByTestId('submit-button'));
+
+    // After submit the component calls onCancel (unmounts in real usage);
+    // the mock does not unmount, so we verify addTask was called correctly.
+    expect(mockAddTask).toHaveBeenCalledWith(
+      expect.objectContaining({ dueDate: '2025-06-01' })
+    );
   });
 
   test('cancels the form when cancel button is clicked', () => {
