@@ -177,3 +177,95 @@ code {
 .checkbox-container input[type="checkbox"]:checked ~ .checkmark {
   opacity: 1;
 }
+
+/* ==========================================================================
+   Dark Mode
+   Applied by toggling the 'dark-mode' class on <body> via useDarkMode hook.
+   ========================================================================== */
+
+body.dark-mode {
+  background-color: #0f172a;   /* slate-900 */
+  color: #e2e8f0;              /* slate-200 */
+}
+
+/* Header / card surfaces */
+body.dark-mode .bg-white {
+  background-color: #1e293b !important;  /* slate-800 */
+}
+
+/* App background gradient override */
+body.dark-mode .App {
+  background: linear-gradient(to bottom right, #0f172a, #1e1b4b) !important;
+}
+
+/* Primary heading text */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f1f5f9;  /* slate-100 */
+}
+
+/* Body / paragraph text */
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+  color: #cbd5e1;  /* slate-300 */
+}
+
+/* Input fields */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #334155;  /* slate-700 */
+  color: #f1f5f9;
+  border-color: #475569;      /* slate-600 */
+}
+
+/* Task item cards */
+body.dark-mode .task-transition {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+/* Toggle button in dark mode */
+body.dark-mode .dark-mode-toggle {
+  background-color: #1e293b;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+  background-color: #334155;
+}
+
+/* Neutral text overrides */
+body.dark-mode .text-neutral-800 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .text-neutral-700 {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .text-neutral-600 {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .text-neutral-500 {
+  color: #94a3b8 !important;
+}
+
+/* Border overrides */
+body.dark-mode .border-neutral-200 {
+  border-color: #334155 !important;
+}
+
+/* Shadow softening */
+body.dark-mode .shadow-soft {
+  box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.4), 0 10px 20px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Completed task muted text */
+body.dark-mode .line-through {
+  color: #64748b;  /* slate-500 */
+}
