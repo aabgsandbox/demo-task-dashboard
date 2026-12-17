@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlusIcon } from '@heroicons/react/24/outline';
+import DarkModeToggle from './components/DarkModeToggle';
 
 import { TaskProvider } from './context/TaskContext';
 import { TagProvider } from './context/TagContext';
@@ -27,7 +28,7 @@ function App() {
               >
                 <div className="flex justify-between items-center mb-6">
                   <h1 className="text-3xl font-bold text-neutral-800 tracking-tight">Task Dashboard</h1>
-                  {/* Stats will be displayed from TaskContext */}
+                  <DarkModeToggle />
                 </div>
                 
                 <AnimatePresence>
