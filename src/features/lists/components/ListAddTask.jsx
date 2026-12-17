@@ -6,6 +6,7 @@ import { useTaskContext } from '../../../context/TaskContext';
 function ListAddTask({ onCancel, listFilters }) {
   const { addTask } = useTaskContext();
   const [text, setText] = useState('');
+  const [dueDate, setDueDate] = useState('');
   const inputRef = useRef(null);
 
   // Extract tag filters from the list's filters
@@ -32,10 +33,12 @@ function ListAddTask({ onCancel, listFilters }) {
     addTask({ 
       text, 
       isCompleted: false, 
-      tags: tagFilters
+      tags: tagFilters,
+      dueDate: dueDate || null
     });
     
     setText('');
+    setDueDate('');
     onCancel();
   };
 
@@ -78,6 +81,24 @@ function ListAddTask({ onCancel, listFilters }) {
         </div>
       </div>
       
+      {/* Due date field */}
+      <div className="mt-2">
+        <label
+          htmlFor="list-due-date"
+          className="block text-xs font-medium text-neutral-500 mb-1"
+        >
+          Due date <span className="text-neutral-400">(optional)</span>
+        </label>
+        <input
+          id="list-due-date"
+          type="date"
+          value={dueDate}
+          onChange={(e) => setDueDate(e.target.value)}
+          className="w-full py-2 px-3 text-sm text-neutral-800 rounded-lg border border-neutral-200 focus:border-primary-400 focus:ring-1 focus:ring-primary-200 outline-hidden transition-all"
+          data-testid="list-due-date-input"
+        />
+      </div>
+
       {/* Show tags that will be automatically applied */}
       {getTagFilters().length > 0 && (
         <div className="mt-2 mb-1 px-1" data-testid="auto-applied-tags">
