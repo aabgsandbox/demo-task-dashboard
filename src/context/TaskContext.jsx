@@ -29,7 +29,9 @@ export const TaskProvider = ({ children }) => {
 
   const addTask = (task) => {
     const id = Math.floor(Math.random() * 10000) + 1;
-    const newTask = { id, ...task };
+    // Normalise dueDate: keep ISO string when provided, otherwise store null
+    const dueDate = task.dueDate && task.dueDate.trim() ? task.dueDate.trim() : null;
+    const newTask = { id, ...task, dueDate };
     setTasks([...tasks, newTask]);
     return newTask;
   };

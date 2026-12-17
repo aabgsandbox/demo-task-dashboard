@@ -11,6 +11,7 @@ function GlobalTaskForm({ onCancel }) {
   const [title, setTitle] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
   const [newTagInput, setNewTagInput] = useState('');
+  const [dueDate, setDueDate] = useState('');
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -31,14 +32,15 @@ function GlobalTaskForm({ onCancel }) {
       if (!tags.includes(finalTagInput)) {
         addTag(finalTagInput);
       }
-      addTask({ title, description: "", isCompleted: false, tags: [...selectedTags, finalTagInput] });
+      addTask({ title, description: "", isCompleted: false, tags: [...selectedTags, finalTagInput], dueDate: dueDate || null });
     } else {
-      addTask({ title, description: "", isCompleted: false, tags: selectedTags });
+      addTask({ title, description: "", isCompleted: false, tags: selectedTags, dueDate: dueDate || null });
     }
     
     setTitle('');
     setSelectedTags([]);
     setNewTagInput('');
+    setDueDate('');
     onCancel();
   };
 
@@ -110,6 +112,24 @@ function GlobalTaskForm({ onCancel }) {
         </div>
       </div>
       
+      {/* Due date field */}
+      <div className="mb-3">
+        <label
+          htmlFor="global-due-date"
+          className="block text-xs font-medium text-neutral-500 mb-1"
+        >
+          Due date <span className="text-neutral-400">(optional)</span>
+        </label>
+        <input
+          id="global-due-date"
+          type="date"
+          value={dueDate}
+          onChange={(e) => setDueDate(e.target.value)}
+          className="w-full py-2 px-3 text-sm text-neutral-800 rounded-lg border border-neutral-200 focus:border-primary-400 focus:ring-1 focus:ring-primary-200 outline-hidden transition-all"
+          data-testid="due-date-input"
+        />
+      </div>
+
       {/* Tag input field */}
       <div className="mb-3">
         <div className="relative">
