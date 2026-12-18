@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useTheme } from './hooks/useTheme';
+import DarkModeToggle from './components/DarkModeToggle';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlusIcon } from '@heroicons/react/24/outline';
 
@@ -11,6 +13,17 @@ import TaskBoard from './features/lists/components/TaskBoard';
 
 function App() {
   const [showInput, setShowInput] = useState(false);
+  const { isDark, toggleTheme } = useTheme();
+
+  // Keep document.body class in sync (also handled inside useTheme,
+  // but this ensures the App wrapper class mirrors the theme state).
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }, [isDark]);
 
   return (
     <TaskProvider>
@@ -27,7 +40,7 @@ function App() {
               >
                 <div className="flex justify-between items-center mb-6">
                   <h1 className="text-3xl font-bold text-neutral-800 tracking-tight">Task Dashboard</h1>
-                  {/* Stats will be displayed from TaskContext */}
+                  <DarkModeToggle isDark={isDark} onToggle={toggleTheme} />
                 </div>
                 
                 <AnimatePresence>
