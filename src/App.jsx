@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTaskContext } from './context/TaskContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlusIcon } from '@heroicons/react/24/outline';
 
@@ -10,6 +11,7 @@ import GlobalTaskForm from './features/tasks/components/GlobalTaskForm';
 import TaskBoard from './features/lists/components/TaskBoard';
 
 function App() {
+  const { stats } = useTaskContext();
   const [showInput, setShowInput] = useState(false);
 
   return (
@@ -27,7 +29,12 @@ function App() {
               >
                 <div className="flex justify-between items-center mb-6">
                   <h1 className="text-3xl font-bold text-neutral-800 tracking-tight">Task Dashboard</h1>
-                  {/* Stats will be displayed from TaskContext */}
+                  <span
+                    className="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-primary-100 text-primary-800"
+                    data-testid="open-task-counter"
+                  >
+                    {stats.remaining} open
+                  </span>
                 </div>
                 
                 <AnimatePresence>
